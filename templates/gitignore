@@ -1,0 +1,19 @@
+# Ignore the virtual environment
+venv/
+.venv/
+ENV/
+
+# Ignore heavy AI model files
+*.pt
+*.pth
+*.pkl
+*.dat
+
+# Ignore local OS junk
+.DS_Store
+Thumbs.db
+venv/
+.venv/
+*.pt
+*.zip
+static.zip

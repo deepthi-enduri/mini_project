@@ -1,0 +1,5 @@
+venv/ 
+.venv/ 
+*.pt 
+*.zip 
+static.zip 

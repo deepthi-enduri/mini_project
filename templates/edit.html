@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Refine Tags</title>
+
+<style>
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #1e1e2f, #3a3a6a);
+    color: white;
+}
+
+h2 {
+    text-align: center;
+    padding: 20px;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+    padding: 20px;
+}
+
+.card {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    padding: 10px;
+    text-align: center;
+}
+
+.card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.input-group {
+    margin-top: 10px;
+}
+
+label {
+    font-size: 11px;
+    color: #bbb;
+}
+
+input {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    border-radius: 6px;
+    border: none;
+    outline: none;
+}
+
+.status {
+    font-size: 11px;
+    color: #28a745;
+    margin-top: 5px;
+}
+
+.footer {
+    grid-column: span 5;
+    text-align: center;
+    margin-top: 20px;
+}
+
+.btn {
+    background: #6c63ff;
+    color: white;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<h2>✨ Refine Image Tags</h2>
+
+<form action="{{ url_for('finalize') }}" method="POST">
+
+<div class="container">
+
+{% for filename, info in data.items() %}
+<div class="card">
+
+<img src="{{ url_for('static', filename='uploads/' + filename) }}">
+
+<div class="input-group">
+<label>Tags</label>
+<input type="text" name="tags_{{ filename }}" 
+value="{{ info.get('tags', []) | join(', ') }}">
+</div>
+
+<!-- ✅ ALWAYS SHOW FACE INPUT -->
+<div class="input-group">
+<label>Person Name</label>
+<input type="text" name="face_{{ filename }}" 
+placeholder="Enter name (e.g., virat)">
+</div>
+
+</div>
+{% endfor %}
+
+<div class="footer">
+<button type="submit" class="btn">🚀 Save & Update</button>
+</div>
+
+</div>
+
+</form>
+
+</body>
+</html>

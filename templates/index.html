@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Automated Image Tagging and Search</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            background: linear-gradient(-45deg, #f0f9ff, #e0f2fe, #f8fafc, #e0f7fa);
+            background-size: 400% 400%;
+            animation: gradientMove 15s ease infinite;
+            position: relative;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(0, 150, 255, 0.08);
+            animation: float 12s infinite ease-in-out;
+        }
+
+        .circle:nth-child(1) {
+            width: 280px;
+            height: 280px;
+            top: -70px;
+            left: -70px;
+        }
+
+        .circle:nth-child(2) {
+            width: 200px;
+            height: 200px;
+            bottom: -60px;
+            right: -60px;
+            animation-delay: 4s;
+        }
+
+        .circle:nth-child(3) {
+            width: 150px;
+            height: 150px;
+            top: 25%;
+            right: 10%;
+            animation-delay: 6s;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(25px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(20px);
+            padding: 60px 60px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.08);
+            width: 500px;
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            font-size: 28px;
+            margin: 20px 0 10px 0;
+            color: #0f172a;
+            letter-spacing: 1px;
+        }
+
+        .description {
+            font-size: 14px;
+            color: #475569;
+            margin: 0 auto 20px auto;
+            line-height: 1.6;
+            text-align: center;
+            max-width: 420px;   /* keeps text nicely centered */
+        }
+
+        .logo img {
+            width: 130px;
+            margin-bottom: 10px;
+            filter: drop-shadow(0px 8px 15px rgba(0,0,0,0.08));
+        }
+
+        input[type="file"] {
+            padding: 12px;
+            width: 100%;
+            margin: 20px 0;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        input[type="file"]:hover {
+            background: #e2f3ff;
+        }
+
+        input[type="file"]::-webkit-file-upload-button {
+            background: #38bdf8;
+            border: none;
+            padding: 8px 15px;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button {
+            margin-top: 10px;
+            padding: 12px 35px;
+            background: linear-gradient(45deg, #38bdf8, #0ea5e9);
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s ease;
+            box-shadow: 0 8px 20px rgba(14,165,233,0.25);
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(14,165,233,0.35);
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                width: 90%;
+                padding: 40px 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="circle"></div>
+<div class="circle"></div>
+<div class="circle"></div>
+
+<div class="container">
+
+    <div class="logo">
+        <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo">
+    </div>
+
+    <h1>Automated Image Tagging & Search</h1>
+
+    <p class="description">
+    It automatically generates captions and tags. It also supports face recognition and user-edited tagging, storing everything with embeddings.
+    Users can perform semantic search, meaning they can find images based on intent, not just exact keywords.
+    </p>
+
+    <!-- IMPORTANT: action="/" -->
+    <form action="/" method="POST" enctype="multipart/form-data">
+    
+    <!-- File upload -->
+    <input type="file" name="images" multiple>
+
+    <button type="submit">Upload Files </button>
+
+</form>
+
+</div>
+
+</body>
+</html>
